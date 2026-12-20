@@ -33,6 +33,10 @@ jobs:
         uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
+      - name: Installer les bibliothèques système géospatiales
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgdal-dev libgeos-dev libproj-dev libudunits2-dev
       - name: Vérifier la syntaxe de tous les scripts R
         run: |
           files <- list.files(".", pattern = "\\.R$", recursive = TRUE, full.names = TRUE, all.files = TRUE)
